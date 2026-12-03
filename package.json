@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Vouch connector server: Delhivery + Pine Labs mocks, 3 extra capabilities, Gnani adapter, behind one MCP endpoint (The Ken x Pine Labs, Round 3)",
+  "description": "Vouch: WhatsApp AI personal shopper for occasion wear. One MCP server with 15 tools: Pine Labs + Delhivery mocks, real WhatsApp and Gnani voice (The Ken x Pine Labs, Round 3)",
   "scripts": { "dev": "node scripts/dev.js", "test": "node scripts/test.js" },
   "engines": { "node": ">=18" }
 }
