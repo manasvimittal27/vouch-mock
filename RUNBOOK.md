@@ -1,5 +1,7 @@
 # Vouch on AgenticOrg: setup runbook (v0.3)
 
+Step-by-step deployment notes for the AgenticOrg hackathon tenant. For what Vouch is and how it works, start with the [README](README.md).
+
 Facts below were verified on `agenticorg.hackathon.pinelabs.com` by us and by another team on the same tenant (Kirro, `github.com/Cheetos-gif/kirro/docs/agenticorg/platform-map.md`).
 
 ## Platform rules that shape the build
@@ -32,10 +34,10 @@ window.__ao = async (method, path, body) => {
 ```
 
 ## 1. Deploy the server
-Upload this repo to GitHub (`manasvimittal27/vouch-mock`); Vercel redeploys. In Vercel → Settings → Environment Variables add `GNANI_API_KEY`, `ADMIN_KEY`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`; in Storage add Upstash Redis. Redeploy. Check `https://vouch-mock-drab.vercel.app/` shows `"tools": 14` and `"store": "upstash"`.
+Upload this repo to GitHub (`manasvimittal27/vouch-mock`); Vercel redeploys. In Vercel → Settings → Environment Variables add `GNANI_API_KEY`, `ADMIN_KEY`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`; in Storage add Upstash Redis. Redeploy. Check `https://vouch-mock-drab.vercel.app/` shows `"tools": 15` and `"store": "upstash"`.
 
 ## 2. Register the connector
-Connectors → Register Connector: name `mcp_vouch_all`, tick **MCP**, URL `https://vouch-mock-drab.vercel.app/mcp`, category Ecommerce, auth None → Register. Open it: Registered Tools should show **14**. Copy its id.
+Connectors → Register Connector: name `mcp_vouch_all`, tick **MCP**, URL `https://vouch-mock-drab.vercel.app/mcp`, category Ecommerce, auth None → Register. Open it: Registered Tools should show **15**. Copy its id.
 
 ## 3. Twilio WhatsApp (real)
 1. twilio.com free trial → Messaging → Try it out → **WhatsApp sandbox**. From Riya's phone (and Didi's) send the join code to +1 415 523 8886.
@@ -50,11 +52,11 @@ const A = '/agents/90bed2cb-2792-4b40-bfc0-7882dc869c00';
 await __ao('PATCH', A, { connector_ids: ['<mcp_vouch_all_id>', '<twilio_id>'] });
 const T = ['delhivery_pin_codes_json','delhivery_expected_tat','delhivery_create_shipment','delhivery_track','delhivery_doorstep_exchange',
   'pinelabs_catalog_search','pinelabs_catalog_get_item','pinelabs_create_order','pinelabs_get_order_status','pinelabs_place_seller_order','pinelabs_initiate_refund',
-  'gnani_speech_to_text','gnani_text_to_speech','twilio_whatsapp_inbox'].map(t => 'mcp_vouch_all__' + t);
+  'gnani_speech_to_text','gnani_text_to_speech','whatsapp_inbox','whatsapp_send'].map(t => 'mcp_vouch_all__' + t);
 await __ao('PATCH', A, { authorized_tools: [...T, 'twilio_vouch__send_whatsapp'] });
-await __ao('GET', A);   // check authorized_tools now lists 15
+await __ao('GET', A);   // check authorized_tools now lists 16
 ```
-If the second PATCH returns 422 for the Twilio tool, try `twilio__send_whatsapp`, or drop it and keep the 14.
+If the second PATCH returns 422 for the Twilio tool, try `twilio__send_whatsapp`, or drop it and keep the 15.
 
 ## 5. Health check (required after every relink)
 `await __ao('GET', '/connectors/<mcp_vouch_all_id>/health')` and the same for `twilio_vouch`.
