@@ -4,7 +4,12 @@
 
 Built for **The Ken × Pine Labs Case-Build Competition (Round 3)**. The agent runs on Pine Labs' AgenticOrg platform. **This repo is everything behind it**: one MCP server exposing 15 tools across payments, logistics, catalogue, WhatsApp and voice.
 
-<!-- DEMO_VIDEO -->
+### ▶ [Watch the 2½-minute demo](https://github.com/manasvimittal27/vouch-mock/blob/main/docs/vouch-demo.mp4)
+
+[![Vouch demo: a WhatsApp chat on the left, live MCP tool calls landing on the right](docs/demo-thumbnail.jpg)](https://github.com/manasvimittal27/vouch-mock/blob/main/docs/vouch-demo.mp4)
+
+*Real WhatsApp conversation (left) and every tool call landing on this server (right): her size sells out mid-chat, Vouch swaps to an in-stock alternative, takes payment, ships, and books a doorstep size exchange before the occasion.*
+
 **Live server:** [vouch-mock-drab.vercel.app](https://vouch-mock-drab.vercel.app/) (health JSON) · **Tests:** 40 end-to-end checks, all passing
 
 ---
@@ -102,6 +107,7 @@ lib/
   clock.js      IST clock with a demo fast-forward
 bridge/         Browser relay that hands inbound WhatsApp events to the AgenticOrg agent
 scripts/        Local dev server and the end-to-end test suite
+docs/           Demo video and thumbnail
 RUNBOOK.md      Step-by-step deployment and registration on AgenticOrg
 ```
 
